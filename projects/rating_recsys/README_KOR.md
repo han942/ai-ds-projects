@@ -53,7 +53,7 @@ DiningCode 리뷰를 크롤링해 Supabase PostgreSQL에 저장하고, 실험에
 - **평가 사용자:** validation 1,639명, test 1,573명이다. 과거 이력이 없는 신규 사용자는 제외했다.
 - **정답:** 이후 방문해 3점 이상을 준 식당이다. 만족도에 따라 등급을 나누며, "매우 만족" 기준은 사용자의 과거 평균에 따라 3.5~4.5점 사이로 조정한다([정의](./SATISFACTION_BASELINE.md)).
 - **지표:** 후보 검색은 Recall@100, 전체 추천은 Graded NDCG@10으로 평가한다.
-- **비교 방식:** 설정은 validation으로 고르고 test는 마지막 확인에만 쓴다. 리뷰의 효과는 같은 모델에서 텍스트만 바꿔 비교하고, 95% 구간이 0을 포함하면 개선으로 보지 않는다.
+- **비교 방식:** 설정은 validation으로 고르고 test는 마지막 확인에만 쓴다. 리뷰의 효과는 같은 모델에서 텍스트만 바꿔 비교하고, 차이가 오차 범위 안이면 개선으로 보지 않는다.
 
 ## Results
 
@@ -81,7 +81,7 @@ seed 42의 test 결과다.
 | 재정렬 feature | E5 유사도 feature 6개 | test | NDCG@10 0.025467 → 0.025570 | 개선 폭이 오차 범위 안 |
 | 압축 표현 | RQ-VAE 리뷰 코드 | 표현 검사 | 저장 크기 144.63배 축소 | 추천 성능은 오르지 않음 |
 
-따로 적지 않은 값은 Recall@100이다. 정확한 값과 신뢰구간은 [리뷰 임베딩 리포트](./reports/review_embeddings.md)에 있다.
+따로 적지 않은 값은 Recall@100이다. 실험별 조건과 결과는 [리뷰 임베딩 리포트](./reports/review_embeddings.md)에 있다.
 
 ### Interpretation and Limitations
 
@@ -169,7 +169,7 @@ rating_recsys/
 ├── queries/             # 검증 SQL
 ├── reports/             # 방법별 결과 리포트
 ├── artifacts/           # snapshot, 모델, 실행 결과 (대부분 로컬 전용)
-└── legacy/              # V1 때 수집한 원본 CSV
+└── legacy/              # V1 평점 예측 실험(MF, DeepCoNN)과 수집한 원본 CSV
 ```
 
 ### Documentation

@@ -150,7 +150,7 @@ def profile(input_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=PROJECT_ROOT / "legacy/v1_rating_prediction/crawled_data")
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "artifacts/text_data/local_csv_profile.json")
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "artifacts/diagnostics/text_data/local_csv_profile.json")
     args = parser.parse_args()
     result = profile(args.input_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)

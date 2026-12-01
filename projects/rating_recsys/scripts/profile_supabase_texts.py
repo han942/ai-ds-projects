@@ -248,7 +248,7 @@ def fetch_profile(cutoff):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train-cutoff", type=date.fromisoformat, default=date(2025, 12, 19))
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "artifacts/text_data/supabase_profile.json")
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "artifacts/diagnostics/text_data/supabase_profile.json")
     args = parser.parse_args()
     result = fetch_profile(args.train_cutoff)
     args.output.parent.mkdir(parents=True, exist_ok=True)

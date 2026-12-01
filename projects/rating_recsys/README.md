@@ -53,7 +53,7 @@ Each user with prior history receives a recommendation list, which is scored aga
 - **Users:** 1,639 in validation and 1,573 in test. New users without prior history are excluded.
 - **Labels:** restaurants visited later and rated at least 3. Visits are graded by satisfaction, and the "very satisfied" threshold is adjusted between 3.5 and 4.5 by each user's past average ([definition](./SATISFACTION_BASELINE.md)).
 - **Metrics:** Recall@100 for candidate retrieval and graded NDCG@10 for the full pipeline.
-- **Comparisons:** settings are chosen on validation, and test is used only for the final check. Review effects are measured by changing only the text in the same model; an improvement whose 95% interval includes zero is not counted.
+- **Comparisons:** settings are chosen on validation, and test is used only for the final check. Review effects are measured by changing only the text in the same model; a difference within the margin of error is not counted as an improvement.
 
 ## Results
 
@@ -81,7 +81,7 @@ Experiments are grouped by where review text was used. The reference is validati
 | Reranking features | Six E5 similarity features | Test | NDCG@10 0.025467 → 0.025570 | Gain within the margin of error |
 | Compressed representation | RQ-VAE review codes | Representation audit | 144.63× smaller storage | No recommendation gain |
 
-Values are Recall@100 unless noted. Exact values and confidence intervals are in the [review embedding report](./reports/review_embeddings.md).
+Values are Recall@100 unless noted. Per-experiment setups and results are in the [review embedding report](./reports/review_embeddings.md).
 
 ### Interpretation and Limitations
 
@@ -169,7 +169,7 @@ rating_recsys/
 ├── queries/             # Validation SQL
 ├── reports/             # Method-level result reports
 ├── artifacts/           # Snapshots, models, and run outputs (mostly local only)
-└── legacy/              # Original V1 crawl CSVs
+└── legacy/              # V1 rating-prediction experiments (MF, DeepCoNN) and original crawl CSVs
 ```
 
 ### Documentation

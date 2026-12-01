@@ -237,7 +237,7 @@ Window는 3개월 동안 입력 이력을 고정한다. T2 refit에서는 겹친
 
    - 조건: 행동만/행동+E5, seed 42/43/44, 고정 12epoch
    - 평균 Recall@100: **9.1229% → 9.3854%**
-   - 차이: `+0.2625%p`, 95% 구간 `[-0.2390, +0.7743]`
+   - 차이: `+0.2625%p`, 오차 범위 안
    - 텍스트 추가효과 미확인
 
 12. 텍스트 그래프·학습형 리뷰 검색 — 10/11
@@ -495,7 +495,7 @@ Window는 3개월 동안 입력 이력을 고정한다. T2 refit에서는 겹친
    - 단독: 8.69%
    - C5 결합: 18.44%
    - 미채택
-   - 현재 원 run은 재검산 불가
+   - [실행 리포트](./artifacts/comparisons/deepconn/20260930T111734850000Z-e7896add/report.md)
 
 3. 10/1 동점 처리
 
@@ -505,7 +505,7 @@ Window는 3개월 동안 입력 이력을 고정한다. T2 refit에서는 겹친
 
    - λ=0 NDCG@10: 0.029360
    - λ=10 NDCG@10: 0.028207
-   - 차이 구간: `[−0.005006, +0.002692]`
+   - 차이는 오차 범위 안
    - λ=0 유지
 
 5. 10/4 Window baseline
@@ -547,6 +547,6 @@ Prefix/Window/Window+raw rating 비교 코드는 있지만, 현재 개인별 정
 
 7. [artifacts/README.md](./artifacts/README.md)
 
-   - 로컬 보존·삭제·ZIP 복원 범위
+   - 폴더 구성, Git에 올리는 파일, 다른 컴퓨터에서 준비하는 방법
 
-DeepCoNN·Liquid·RQ-VAE 일부 원 artifact는 현재 접근할 수 없다. 문서 기록과 직접 재검산 가능한 결과를 구분한다.
+Liquid 임베딩 캐시는 지워서 다시 계산할 수 없다. V1 평점 예측 실험은 [legacy](./legacy/v1_rating_prediction/README.md)에 있다.

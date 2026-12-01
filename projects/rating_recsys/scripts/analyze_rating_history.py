@@ -104,7 +104,7 @@ def analyze(snapshot: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, default=Path("artifacts/snapshots/e7896add5b4b5939.jsonl"))
-    parser.add_argument("--output", type=Path, default=Path("artifacts/analyses/rating_history/analysis.json"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/diagnostics/rating_history/analysis.json"))
     args = parser.parse_args()
     evidence = analyze(args.snapshot)
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -8,11 +8,17 @@ crawler/data/
 mlruns/
 legacy/v2_experiments.zip
 
-# Version category overviews under reports/ and the current baseline reference.
-# Generated per-run reports, plots, data and archives stay local.
+# artifacts/ stays local except its README and two reference run reports:
+# the current baseline run and the DeepCoNN candidate comparison.
 artifacts/*
 !artifacts/README.md
 !artifacts/runs/
 artifacts/runs/*/*
 !artifacts/runs/20261004T125314601899Z-e7896add/
 !artifacts/runs/20261004T125314601899Z-e7896add/report.md
+!artifacts/comparisons/
+artifacts/comparisons/*
+!artifacts/comparisons/deepconn/
+artifacts/comparisons/deepconn/*/*
+!artifacts/comparisons/deepconn/20260930T111734850000Z-e7896add/report.md
+!artifacts/comparisons/deepconn/20260930T111734850000Z-e7896add/learning_curve.png
