@@ -1,9 +1,10 @@
-# Recommended: Python 3.10 (notebooks were originally run on 3.8 / 3.9 / 3.10;
-# 3.10 is the most common and covers demo_model.ipynb through the improved training loop).
-pandas
+# Recommended: Python 3.10–3.12 (run_v1_revision.py uses kiwipiepy + torch + numpy + scikit-learn;
+# gensim/konlpy/pandas/mlflow are only required for the original legacy notebooks).
 numpy
 scikit-learn
 torch
+kiwipiepy
+pandas
 mlflow
 gensim
 konlpy

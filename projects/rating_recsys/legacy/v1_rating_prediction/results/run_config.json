@@ -1,13 +1,16 @@
 {
+  "script": "run_v1_revision.py",
   "notebook": "diningcode_revision.ipynb",
   "smoke": false,
   "source_files": {
     "crawled_data/diningcode_data_crawling_seoul_20260125_1542.csv": "5ba5f89592c3277ca4532b79e4691010fc76dd1b8cdade4e605ba1ef0402dd7c",
     "crawled_data/diningcode_data_crawling_gyeonggi_20260322_1244.csv": "400d8061b846392ab7d1503b462822948415a999588e8fd4c3667446a5ebc123"
   },
+  "tokenizer": "kiwipiepy (lemmatized VV/VA/VX/VCP/VCN + 다)",
   "fasttext": {
     "path": "cc.ko.300.vec.gz",
-    "limit": 300000
+    "scan": "full_2M",
+    "oov_init": "N(0, ft_std)"
   },
   "split_seed": 42,
   "model_seeds": [
@@ -18,20 +21,22 @@
   "text": {
     "max_vocab_size": 20000,
     "max_doc_length": 550,
+    "max_review_length": 80,
+    "doc_order": "newest_first_with_SEP",
+    "pad_masking": true,
+    "fm_linear_bias": false,
+    "fm_v_init": "U[-0.05, 0.05]",
     "batch_size": 64,
     "max_epochs": 20,
     "patience": 3,
-    "lr_grid": [
-      0.001,
-      0.0003
-    ],
-    "optimizer": "RMSprop(alpha=0.9, weight_decay=1e-4)",
+    "optimizer": "AdamW(text_wd=1e-4, id_wd=0 + batch id_l2)",
     "grad_clip": 1.0,
     "dropout": 0.3,
     "num_filters": 100,
     "kernel_size": 3,
     "latent_dim": 32,
-    "fm_k": 16
+    "fm_k": 16,
+    "deepconn_scheduler": "CosineAnnealingLR(eta_min=1e-6)"
   },
   "mf": {
     "grid": [
@@ -113,21 +118,29 @@
     },
     "DeepCoNN": {
       "lr": 0.0003,
-      "epochs": 4
+      "epochs": 6,
+      "freeze_embedding": false,
+      "latent_activation": "linear",
+      "filter_empty_user": false,
+      "schedule": "cosine",
+      "eta_min": 1e-06
     },
     "Hybrid": {
       "lr": 0.0003,
       "epochs": 4,
+      "freeze_embedding": false,
+      "latent_activation": "linear",
+      "filter_empty_user": false,
       "id_k": 10,
-      "id_reg": 0.1
+      "id_lr": 0.005,
+      "id_reg": 0.2
     }
   },
   "env": {
-    "python": "3.10.21",
+    "python": "3.12.3",
     "torch": "2.5.1+cpu",
-    "numpy": "1.26.4",
-    "pandas": "2.2.3",
+    "numpy": "2.5.3",
     "device": "cpu",
-    "threads": 12
+    "threads": 10
   }
 }
