@@ -7,9 +7,9 @@
 
 | 프로젝트 | 내용 | 기술 스택 | 성과 |
 | --- | --- | --- | --- |
-| **[식당 추천 시스템](./projects/rating_recsys/README_KOR.md)** | 직접 수집한 다이닝코드 방문 기록·별점·리뷰를 활용한 2단계 추천 시스템. item-item과 LightGCN 후보를 RRF로 결합하고 LightGBM LambdaRank로 재정렬. BM25, E5, Two-Tower, RLMRec, RQ-VAE 등 리뷰 활용 방법을 행동 기반 기준 모델과 비교 | Python, PyTorch, LightGBM, PostgreSQL, Supabase, Playwright, MLflow, Streamlit | 사용자–식당 방문 기록 **88,554건**을 시간 순서로 나눠 평가. 행동 기반 기준 모델은 이후 방문한 정답 식당의 평균 **20.2%**를 후보 100개 안에 포함(test Recall@100). 리뷰를 활용한 방법의 일관된 추가 개선은 아직 확인하지 못함 |
-| **[청소년을 위한 뉴스 쉬운 글 변환](./projects/NLP_Newspaper_CUAI/README_KOR.md)** | ChatGPT API로 원문·쉬운 문장 병렬 데이터를 생성하고, **[Gemma 3-1B](https://huggingface.co/google/gemma-3-1b-it)**를 QLoRA로 파인튜닝한 한국어 문체 변환 파이프라인 | Python, PyTorch, Hugging Face, TRL, QLoRA | 저장된 출력 **2,340건** 재평가: 한국어 형태소 SARI **58.80**(원문 복사 **46.46**), 드문 명사 비율 **7.3% → 4.1%**, 문장당 어절 수 **15.91 → 13.89**. 자동 지표에서 확인한 성과이며 사실 보존 검수는 별도로 필요 |
-| **[글로벌 슈퍼마켓 분석](./projects/Global_Supermarket_Analysis/README_KOR.md)** | 소매 데이터 탐색부터 손실 분석, MySQL 테이블 설계, 비즈니스 보고서와 독립 실행형 인터랙티브 대시보드 제작까지 구현 | Python, Pandas, NumPy, Seaborn, SciPy, MySQL, JavaScript | 주문 데이터 **51,290행** 분석. 할인율 40% 초과 거래가 전체의 **13.6%**이지만 총 손실의 **68.2%**를 차지한다는 점을 확인 |
+| **[식당 추천 시스템](./projects/rating_recsys/README_KOR.md)** | 다이닝코드 데이터로 item-item·LightGCN 후보를 RRF로 결합하고 LightGBM LambdaRank로 재정렬한 2단계 추천 시스템으로, 리뷰 기반 기법과 성능을 비교. | Python, PyTorch, LightGBM, PostgreSQL, Supabase, Playwright, MLflow, Streamlit | 상호작용 **88,554건**(시간 분할): 행동 기반 기준 모델 test Recall@100 **20.2%** 달성, 리뷰 기반 방법의 일관된 개선은 미확인. |
+| **[청소년을 위한 뉴스 쉬운 글 변환](./projects/NLP_Newspaper_CUAI/README_KOR.md)** | ChatGPT API 병렬 말뭉치로 **[Gemma 3-1B](https://huggingface.co/google/gemma-3-1b-it)**를 QLoRA 파인튜닝한 한국어 뉴스 쉬운 글 변환 파이프라인. | Python, PyTorch, Hugging Face, TRL, QLoRA | 출력 **2,340건**: SARI **58.80**(원문 복사 **46.46**), 드문 명사 비율 **7.3% → 4.1%**, 문장당 어절 수 **15.91 → 13.89**(자동 지표 기준, 사실 검수 필요). |
+| **[글로벌 슈퍼마켓 분석](./projects/Global_Supermarket_Analysis/README_KOR.md)** | 소매 데이터 EDA, 손실 분석, MySQL 스키마 설계, 비즈니스 보고서, 인터랙티브 HTML 대시보드 구축. | Python, Pandas, NumPy, Seaborn, SciPy, MySQL, JavaScript | 거래 **51,290건**: 할인율 40% 초과가 전체 거래의 **13.6%**이지만 총 손실의 **68.2%** 차지. |
 
 ## 해커톤
 
